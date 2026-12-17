@@ -15,3 +15,6 @@ app.get("/health", (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+
+//ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAING5H1XAe4ZNP+KPcOAuTvPwvkSLIoFdY2tGv2Icdemy root@ip-172-31-26-71
