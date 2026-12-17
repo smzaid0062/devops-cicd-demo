@@ -5,7 +5,7 @@ const app = express();
 const PORT = 3000;
 
 app.get("/", (req, res) => {
-    res.send("Hello DevOps! CI/CD Deployment Successful.");
+    res.send("This is CI/CD gitub action pipeline.");
 });
 
 app.get("/health", (req, res) => {
@@ -17,4 +17,3 @@ app.listen(PORT, "0.0.0.0", () => {
 });
 
 
-//ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAING5H1XAe4ZNP+KPcOAuTvPwvkSLIoFdY2tGv2Icdemy root@ip-172-31-26-71
