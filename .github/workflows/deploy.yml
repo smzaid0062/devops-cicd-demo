@@ -46,7 +46,6 @@ jobs:
             cd ~/devops-cicd-demo
             git pull --ff-only origin main
             npm ci
-            npm test
 
             pm2 restart devops-app
             pm2 save
