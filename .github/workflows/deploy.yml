@@ -1,15 +1,13 @@
-name: Deploy Node.js to AWS ec2
+name: Deploy Node.js to AWS EC2
 
 on:
   push:
-  branches:
-    - main
+    branches:
+      - main
   workflow_dispatch:
-
 
 permissions:
   contents: read
-
 
 jobs:
   ci:
@@ -17,10 +15,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout source code
         uses: actions/checkout@v4
-    
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,23 +27,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run test
-        run npm test
+      - name: Run tests
+        run: npm test
 
-    cd:
-      name: Continuous Deployment
-      needs: ci
-      runs-on: ubuntu:latest
+  cd:
+    name: Continuous Deployment
+    needs: ci
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: deploy Via SSH
-          uses: appleboy/ssh-action@v1.0.3
-          env:
-            SSH_KEY: ${{secrets.EC2_SSH_KEY}}
-            KNOWN_HOST: ${{secrets.EC2_KNOWN_HOSTS}}
-            EC2_USER: ${{secrets.EC2_USER}}
-            EC2_HOST: ${{secrets.EC2_HOST}}
-          run: |
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          # known_hosts is optional — appleboy handles it if omitted
+          script: |
+            set -e
             cd ~/devops-cicd-demo
             git pull --ff-only origin main
             npm ci
@@ -54,8 +52,3 @@ jobs:
 
             pm2 restart devops-app
             pm2 save
-
-
-
-
-    
